@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - SITTA</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app" class="login-page">
+      <!-- Background Glow -->
+      <div class="auth-glow"></div>
+
+      <!-- Login Card -->
+      <div class="login-container">
+        <div class="login-card">
+          <div class="login-header">
+            <h1 class="logo-text">SITTA</h1>
+            <p class="login-subtitle">Masuk ke Sistem</p>
+          </div>
+
+          <form class="login-form" @submit.prevent="handleLogin">
+            <!-- Username -->
+            <div class="form-group">
+              <label for="username" class="form-label">Username</label>
+              <input
+                type="text"
+                id="username"
+                v-model="form.username"
+                class="form-input"
+                placeholder="Masukkan username"
+                required
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                v-model="form.password"
+                class="form-input"
+                placeholder="Masukkan password"
+                required
+              />
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-checkbox">
+              <input type="checkbox" id="remember" v-model="form.remember" />
+              <label for="remember">Ingat saya</label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-full">
+              Masuk
+            </button>
+          </form>
+
+          <!-- Demo Info -->
+          <div class="demo-info">
+            <p><strong>Demo Credentials:</strong></p>
+            <p>Username: <code>admin</code></p>
+            <p>Password: <code>123456</code></p>
+          </div>
+
+          <!-- Error Alert -->
+          <div v-if="errorMessage" class="alert alert-error">
+            <span class="alert-close" @click="errorMessage = ''">×</span>
+            {{ errorMessage }}
+          </div>
+
+          <!-- Success Alert -->
+          <div v-if="successMessage" class="alert alert-success">
+            {{ successMessage }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <script>
+      new Vue({
+        el: "#app",
+        data: {
+          form: {
+            username: "",
+            password: "",
+            remember: false,
+          },
+          errorMessage: "",
+          successMessage: "",
+        },
+        methods: {
+          handleLogin() {
+            // Reset messages
+            this.errorMessage = "";
+            this.successMessage = "";
+
+            // Validate credentials
+            if (
+              this.form.username === "admin" &&
+              this.form.password === "123456"
+            ) {
+              this.successMessage = "Login berhasil! Mengalihkan...";
+              // Store session
+              sessionStorage.setItem("sitta_user", this.form.username);
+              sessionStorage.setItem("sitta_login", "true");
+
+              // Redirect after 1 second
+              setTimeout(() => {
+                window.location.href = "stok.html";
+              }, 1000);
+            } else {
+              this.errorMessage = "Username atau password salah. Coba lagi!";
+            }
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
